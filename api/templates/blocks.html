@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blockchain Explorer</title>
+</head>
+
+<body>
+
+<h2>📦 Blockchain Explorer</h2>
+
+{% for block in chain %}
+
+<hr>
+
+<h3>Block {{ block.index }}</h3>
+
+<p><b>Timestamp:</b> {{ block.timestamp }}</p>
+<p><b>Hash:</b> {{ block.hash }}</p>
+<p><b>Previous:</b> {{ block.previous_hash }}</p>
+
+<p><b>Data:</b></p>
+<pre>{{ block.data }}</pre>
+
+{% endfor %}
+
+</body>
+</html>

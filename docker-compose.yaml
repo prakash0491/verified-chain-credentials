@@ -1,0 +1,56 @@
+services:
+
+  node1:
+    build: .
+    environment:
+      - NODE_ID=node1
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/node1:/app/data
+
+  node2:
+    build: .
+    environment:
+      - NODE_ID=node2
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./data/node2:/app/data
+
+  node3:
+    build: .
+    environment:
+      - NODE_ID=node3
+    ports:
+      - "5002:5000"
+    volumes:
+      - ./data/node3:/app/data
+
+  node4:
+    build: .
+    environment:
+      - NODE_ID=node4
+    ports:
+      - "5003:5000"
+    volumes:
+      - ./data/node4:/app/data
+
+  node5:
+    build: .
+    environment:
+      - NODE_ID=node5
+    ports:
+      - "5004:5000"
+    volumes:
+      - ./data/node5:/app/data
+
+  public:
+    build: .
+    environment:
+      - NODE_ID=public
+    ports:
+      - "5005:5000"
+    volumes:
+      - ./certificates:/app/certificates
+      - ./data/public:/app/data

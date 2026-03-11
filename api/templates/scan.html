@@ -1,0 +1,50 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>QR Certificate Scanner</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+
+<body>
+
+<h2>📷 Scan Certificate QR Code</h2>
+
+<div id="reader" style="width:400px;"></div>
+
+<h3 id="result"></h3>
+
+<script>
+
+function onScanSuccess(decodedText) {
+
+    document.getElementById("result").innerHTML =
+        "Scanning blockchain...";
+
+    fetch("/verify/" + decodedText)
+        .then(response => response.json())
+        .then(data => {
+
+            if(data.status === "Not Found") {
+                document.getElementById("result").innerHTML =
+                    "❌ Certificate Invalid";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "✅ VALID CERTIFICATE<br>" +
+                    "Name: " + data.name + "<br>" +
+                    "Degree: " + data.degree;
+            }
+
+        });
+}
+
+let html5QrcodeScanner =
+    new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+
+html5QrcodeScanner.render(onScanSuccess);
+
+</script>
+
+</body>
+</html> -->
